@@ -1,0 +1,28 @@
+# Python Virtual Environment
+venv/
+ENV/
+env/
+
+# Python Cache & Compiled Files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Application Storage & Temporary User Files
+uploads/*
+!uploads/.gitkeep
+encrypted_files/*
+!encrypted_files/.gitkeep
+decrypted_files/*
+!decrypted_files/.gitkeep
+
+# Security Keys & Secrets
+*.key
+*.pem
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

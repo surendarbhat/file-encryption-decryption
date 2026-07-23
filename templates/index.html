@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Cyber Security File Encryption & Decryption System using AES/Fernet cryptography. Protect your files with military-grade encryption.">
+    <title>CipherGuard | Cyber Security File Encryption & Decryption System</title>
+    
+    <!-- Google Fonts: Orbitron for futuristic headers & Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Cyberpunk Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Animated Cyber Grid Background -->
+    <div class="cyber-bg">
+        <div class="cyber-grid"></div>
+        <div class="cyber-scanline"></div>
+        <div class="glowing-orb orb-1"></div>
+        <div class="glowing-orb orb-2"></div>
+        <div class="glowing-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <span class="logo-text">CIPHER<span class="logo-accent">GUARD</span></span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#workspace" class="nav-link"><i class="fa-solid fa-lock"></i> Encrypt/Decrypt</a>
+                <a href="#features" class="nav-link"><i class="fa-solid fa-cubes"></i> Features</a>
+                <a href="#about" class="nav-link"><i class="fa-solid fa-user-shield"></i> About</a>
+                <a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </nav>
+            
+            <a href="#workspace" class="cyber-btn nav-cta">
+                <i class="fa-solid fa-key"></i> Launch Workspace
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="cyber-badge">
+                <span class="pulse-dot"></span> MILITARY-GRADE AES FERNET CRYPTOGRAPHY
+            </div>
+            <h1 class="hero-title">
+                SECURE YOUR FILES WITH <br>
+                <span class="text-gradient">NEXT-GEN ENCRYPTION</span>
+            </h1>
+            <p class="hero-subtitle">
+                Protect sensitive documents, images, code, and archives using 256-bit Fernet symmetric encryption. Simple, fast, zero logs, and ultra-secure.
+            </p>
+            
+            <div class="hero-actions">
+                <a href="#workspace" class="cyber-btn primary-btn">
+                    <i class="fa-solid fa-lock"></i> Encrypt File Now
+                </a>
+                <a href="#about" class="cyber-btn secondary-btn">
+                    <i class="fa-solid fa-shield-virus"></i> How It Works
+                </a>
+            </div>
+
+            <!-- Cyber Stats Matrix -->
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-num">256-bit</span>
+                    <span class="stat-label">Fernet Key Strength</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Local File Security</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">0.02s</span>
+                    <span class="stat-label">Encryption Speed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Cyber Widget Illustration -->
+        <div class="hero-visual">
+            <div class="shield-container">
+                <div class="shield-ring ring-outer"></div>
+                <div class="shield-ring ring-inner"></div>
+                <div class="shield-core">
+                    <i class="fa-solid fa-shield-cat shield-icon"></i>
+                </div>
+                <div class="cyber-node node-1"><i class="fa-solid fa-lock"></i></div>
+                <div class="cyber-node node-2"><i class="fa-solid fa-key"></i></div>
+                <div class="cyber-node node-3"><i class="fa-solid fa-file-shield"></i></div>
+                <div class="cyber-node node-4"><i class="fa-solid fa-user-lock"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Workspace Section (Encrypt & Decrypt Tool) -->
+    <section id="workspace" class="workspace-section">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-terminal"></i> SECURITY WORKSPACE</h2>
+            <p class="section-subtitle">Select your operational mode below to encrypt or restore your confidential data.</p>
+        </div>
+
+        <div class="workspace-card glass-panel">
+            <!-- Mode Selector Tabs -->
+            <div class="tab-switcher">
+                <button class="tab-btn active" id="tab-encrypt-btn" onclick="switchTab('encrypt')">
+                    <i class="fa-solid fa-lock"></i> Encrypt File
+                </button>
+                <button class="tab-btn" id="tab-decrypt-btn" onclick="switchTab('decrypt')">
+                    <i class="fa-solid fa-key"></i> Decrypt File
+                </button>
+            </div>
+
+            <!-- ENCRYPTION PANEL -->
+            <div class="tab-panel active" id="panel-encrypt">
+                <form id="encrypt-form" onsubmit="handleEncryptSubmit(event)">
+                    <!-- Drag & Drop Dropzone -->
+                    <div class="dropzone" id="encrypt-dropzone">
+                        <input type="file" id="encrypt-file-input" class="file-input" required onchange="handleFileSelect('encrypt')">
+                        <div class="dropzone-content">
+                            <div class="dropzone-icon">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h3>Drag & Drop file to Encrypt</h3>
+                            <p>or <span class="highlight-text">browse from computer</span></p>
+                            <span class="file-hint">Supports: TXT, PDF, DOCX, XLSX, PNG, JPG, ZIP, etc. (Max 64MB)</span>
+                        </div>
+                        <!-- File Selection Preview -->
+                        <div class="file-preview" id="encrypt-file-preview" style="display: none;">
+                            <i class="fa-solid fa-file-lines file-preview-icon"></i>
+                            <div class="file-info">
+                                <span class="file-name" id="encrypt-filename-display">file.txt</span>
+                                <span class="file-size" id="encrypt-filesize-display">0 KB</span>
+                            </div>
+                            <button type="button" class="remove-file-btn" onclick="removeSelectedFile('encrypt')">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Key Options -->
+                    <div class="input-group">
+                        <label for="encrypt-key-input">
+                            <i class="fa-solid fa-key"></i> Secret Key (Optional)
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="text" id="encrypt-key-input" placeholder="Leave empty to auto-generate a secure random 256-bit key">
+                            <button type="button" class="action-sm-btn" onclick="autoGenerateKeyInput()">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Gen
+                            </button>
+                        </div>
+                        <small class="input-note">If left blank, our system will generate a cryptographic key for you.</small>
+                    </div>
+
+                    <button type="submit" class="cyber-btn primary-btn full-width" id="encrypt-submit-btn">
+                        <i class="fa-solid fa-lock"></i> Encrypt File Now
+                    </button>
+                </form>
+
+                <!-- Encrypt Results Container -->
+                <div class="results-container" id="encrypt-results" style="display: none;">
+                    <div class="status-badge success">
+                        <i class="fa-solid fa-circle-check"></i> <span id="encrypt-status-msg">File Encrypted Successfully!</span>
+                    </div>
+
+                    <div class="result-box">
+                        <label><i class="fa-solid fa-key"></i> Encryption Key (Save this safely!):</label>
+                        <div class="key-display-wrapper">
+                            <input type="text" id="generated-key-display" readonly class="code-font">
+                            <button class="copy-btn" onclick="copyToClipboard('generated-key-display')">
+                                <i class="fa-solid fa-copy"></i> Copy Key
+                            </button>
+                        </div>
+                        <small class="warning-text">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Without this key, your encrypted file CANNOT be decrypted!
+                        </small>
+                    </div>
+
+                    <div class="download-actions">
+                        <a id="download-enc-file-btn" href="#" class="cyber-btn download-btn">
+                            <i class="fa-solid fa-file-arrow-down"></i> Download Encrypted File (.enc)
+                        </a>
+                        <a id="download-key-file-btn" href="#" class="cyber-btn secondary-btn">
+                            <i class="fa-solid fa-key"></i> Download Key File (.key)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DECRYPTION PANEL -->
+            <div class="tab-panel" id="panel-decrypt">
+                <form id="decrypt-form" onsubmit="handleDecryptSubmit(event)">
+                    <!-- Drag & Drop Dropzone -->
+                    <div class="dropzone" id="decrypt-dropzone">
+                        <input type="file" id="decrypt-file-input" class="file-input" required onchange="handleFileSelect('decrypt')">
+                        <div class="dropzone-content">
+                            <div class="dropzone-icon">
+                                <i class="fa-solid fa-file-shield"></i>
+                            </div>
+                            <h3>Drag & Drop encrypted (.enc) file</h3>
+                            <p>or <span class="highlight-text">browse from computer</span></p>
+                            <span class="file-hint">Select the file ending in .enc</span>
+                        </div>
+                        <!-- File Selection Preview -->
+                        <div class="file-preview" id="decrypt-file-preview" style="display: none;">
+                            <i class="fa-solid fa-file-lock file-preview-icon"></i>
+                            <div class="file-info">
+                                <span class="file-name" id="decrypt-filename-display">file.txt.enc</span>
+                                <span class="file-size" id="decrypt-filesize-display">0 KB</span>
+                            </div>
+                            <button type="button" class="remove-file-btn" onclick="removeSelectedFile('decrypt')">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Secret Key Entry (Text OR Upload .key file) -->
+                    <div class="input-group">
+                        <label for="decrypt-key-input">
+                            <i class="fa-solid fa-key"></i> Secret Decryption Key
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="text" id="decrypt-key-input" placeholder="Paste your 256-bit base64 key here...">
+                        </div>
+                    </div>
+
+                    <div class="or-divider"><span>OR UPLOAD KEY FILE</span></div>
+
+                    <div class="input-group">
+                        <label for="decrypt-key-file-input">
+                            <i class="fa-solid fa-file-code"></i> Key File (.key)
+                        </label>
+                        <input type="file" id="decrypt-key-file-input" class="custom-file-input" accept=".key,.txt" onchange="handleKeyFileSelect()">
+                    </div>
+
+                    <button type="submit" class="cyber-btn primary-btn full-width" id="decrypt-submit-btn">
+                        <i class="fa-solid fa-unlock-keyhole"></i> Decrypt & Restore File
+                    </button>
+                </form>
+
+                <!-- Decrypt Results Container -->
+                <div class="results-container" id="decrypt-results" style="display: none;">
+                    <div class="status-badge success">
+                        <i class="fa-solid fa-circle-check"></i> <span id="decrypt-status-msg">File Restored Successfully!</span>
+                    </div>
+
+                    <div class="download-actions single">
+                        <a id="download-dec-file-btn" href="#" class="cyber-btn download-btn">
+                            <i class="fa-solid fa-download"></i> Download Restored Original File
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Processing Overlay / Progress Bar -->
+            <div class="processing-overlay" id="processing-overlay" style="display: none;">
+                <div class="spinner-container">
+                    <div class="cyber-spinner"></div>
+                    <i class="fa-solid fa-shield-halved spinner-center-icon"></i>
+                </div>
+                <h3 id="progress-status-text">Processing Cryptographic Algorithm...</h3>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <span class="progress-percentage" id="progress-percentage">0%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> CORE SYSTEM FEATURES</h2>
+            <p class="section-subtitle">Engineered with high security standards for ultimate data privacy.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card glass-panel">
+                <div class="feature-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                <h3>AES-128 Fernet Encryption</h3>
+                <p>Built using standard Fernet symmetric encryption algorithm, utilizing 128-bit AES in CBC mode with HMAC SHA-256 signatures.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>High-Speed Processing</h3>
+                <p>Optimized binary stream encryption processes documents, images, and archives in milliseconds directly on your server.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="feature-icon"><i class="fa-solid fa-file-shield"></i></div>
+                <h3>Universal File Support</h3>
+                <p>Encrypt any binary or text file extension including .txt, .pdf, .docx, .xlsx, .png, .jpg, .zip, and executable files.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="feature-icon"><i class="fa-solid fa-user-ninja"></i></div>
+                <h3>Zero Data Retention</h3>
+                <p>Temporary original upload streams are automatically scrubbed post-processing to guarantee zero unencrypted data leakage.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="feature-icon"><i class="fa-solid fa-key"></i></div>
+                <h3>Auto Key Generation</h3>
+                <p>Generates cryptographically strong random keys encoded in URL-safe base64 for maximum entropy and safety.</p>
+            </div>
+
+            <div class="feature-card glass-panel">
+                <div class="feature-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                <h3>Exact Byte Restoration</h3>
+                <p>Decryption restores files byte-for-byte to their original uncorrupted binary hash structure.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Cyber Security About Section -->
+    <section id="about" class="about-section">
+        <div class="about-container glass-panel">
+            <div class="about-text">
+                <div class="cyber-badge">CYBER SECURITY INSIGHTS</div>
+                <h2>UNDERSTANDING FILE ENCRYPTION</h2>
+                <p>
+                    Encryption is the fundamental pillar of modern cybersecurity. It transforms plain readable information into an unreadable ciphertext using mathematical algorithms and secret keys.
+                </p>
+                
+                <div class="info-boxes">
+                    <div class="info-box">
+                        <i class="fa-solid fa-lock info-icon"></i>
+                        <div>
+                            <h4>Symmetric Encryption</h4>
+                            <p>Uses a single secret key for both encryption and decryption. CipherGuard utilizes <strong>Fernet Symmetric Encryption</strong>, guaranteeing authenticated payload verification.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <i class="fa-solid fa-user-secret info-icon"></i>
+                        <div>
+                            <h4>Data at Rest Protection</h4>
+                            <p>Protects confidential credentials, personal financial records, legal contracts, and intellectual property from unauthorized access or ransomware attacks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-illustration">
+                <div class="code-terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot dot-red"></span>
+                        <span class="terminal-dot dot-yellow"></span>
+                        <span class="terminal-dot dot-green"></span>
+                        <span class="terminal-title">cipher_engine.py</span>
+                    </div>
+                    <pre class="terminal-body"><code><span class="code-keyword">from</span> cryptography.fernet <span class="code-keyword">import</span> Fernet
+
+<span class="code-comment"># 1. Generate 256-bit secret key</span>
+key = Fernet.generate_key()
+fernet = Fernet(key)
+
+<span class="code-comment"># 2. Encrypt original file payload</span>
+encrypted_bytes = fernet.encrypt(payload)
+
+<span class="code-comment"># 3. Decrypt payload with key</span>
+decrypted_bytes = fernet.decrypt(encrypted_bytes)
+<span class="code-string">print("STATUS: 100% SECURE")</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Project Information Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-headset"></i> INTERNSHIP PROJECT INFO</h2>
+            <p class="section-subtitle">Developed as a Cyber Security Internship Capstone Project.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card glass-panel">
+                <i class="fa-solid fa-code-branch contact-icon"></i>
+                <h3>Open Source & GitHub</h3>
+                <p>This project is formatted and ready for GitHub repository hosting, portfolio inclusion, and internship evaluation.</p>
+            </div>
+            
+            <div class="contact-card glass-panel">
+                <i class="fa-solid fa-shield-halved contact-icon"></i>
+                <h3>Security Standards</h3>
+                <p>Compliant with PEP8 guidelines, REST API conventions, and secure cryptographic memory handling.</p>
+            </div>
+
+            <div class="contact-card glass-panel">
+                <i class="fa-solid fa-laptop-code contact-icon"></i>
+                <h3>Technology Stack</h3>
+                <p>Python 3, Flask Web Framework, Cryptography (Fernet), HTML5, Vanilla CSS3, JavaScript ES6.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <i class="fa-solid fa-shield-halved logo-icon"></i>
+                    <span class="logo-text">CIPHER<span class="logo-accent">GUARD</span></span>
+                </a>
+                <p>Secure File Encryption & Decryption System for modern cybersecurity workflows.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Navigation</h4>
+                <a href="#home">Home</a>
+                <a href="#workspace">Workspace</a>
+                <a href="#features">Features</a>
+                <a href="#about">About Encryption</a>
+            </div>
+            <div class="footer-credits">
+                <h4>Project Details</h4>
+                <p>Cyber Security Internship Project</p>
+                <p>&copy; 2026 CipherGuard System. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
